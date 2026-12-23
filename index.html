@@ -1,1 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Spark</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #201044, #7042a1, #e49acb);
+      color: white;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      padding: 32px 24px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    .spark { font-size: 48px; }
+
+    h1 { margin: 10px 0; }
+
+    .subtitle {
+      color: #f3dfff;
+      font-size: 14px;
+    }
+
+    #quote {
+      font-size: 22px;
+      line-height: 1.5;
+      min-height: 100px;
+      display: grid;
+      place-items: center;
+    }
+
+    button {
+      background: #fff;
+      color: #592d86;
+      border: none;
+      border-radius: 30px;
+      padding: 14px 26px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #f3dfff;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="spark">✨</div>
+    <h1>Daily Spark</h1>
+    <p class="subtitle">A little motivation for your day</p>
+
+    <p id="quote" aria-live="polite">
+      Small steps create big changes.
+    </p>
+
+    <button onclick="nextQuote()">Next Spark ✨</button>
+    <footer>Made by Khushi</footer>
+  </main>
+
+  <script>
+    const quotes = [
+      "Small steps create big changes.",
+      "Your progress matters.",
+      "Believe in your own journey.",
+      "Start where you are.",
+      "You can learn as you go.",
+      "A fresh start is always possible.",
+      "Dream big and start small.",
+      "Your effort is never wasted.",
+      "One step at a time.",
+      "Keep going at your own pace.",
+      "Be proud of how far you've come.",
+      "Today is a chance to grow.",
+      "You are stronger than you think.",
+      "Progress matters more than perfection.",
+      "Give yourself room to grow.",
+      "Make today count.",
+      "You don't have to know everything yet.",
+      "Every challenge teaches you something.",
+      "Trust the process.",
+      "Your future starts with today.",
+      "Rest is part of the journey.",
+      "Celebrate the little wins.",
+      "Your ideas deserve a chance.",
+      "Keep showing up for yourself.",
+      "Be brave enough to begin.",
+      "You are capable of amazing things.",
+      "Let curiosity lead the way.",
+      "Mistakes are a part of learning.",
+      "Focus on what you can do today.",
+      "Your next chapter is yours to write."
+    ];
+
+    let remaining = [];
+
+    function nextQuote() {
+      if (remaining.length === 0) {
+        const current = document.getElementById("quote").textContent.trim();
+        remaining = quotes.filter(q => q !== current);
+      }
+
+      const index = Math.floor(Math.random() * remaining.length);
+      const next = remaining.splice(index, 1)[0];
+      document.getElementById("quote").textContent = next;
+    }
+  </script>
+</body>
+</html>
 
